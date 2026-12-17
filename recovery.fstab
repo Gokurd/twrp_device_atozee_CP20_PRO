@@ -45,3 +45,6 @@ odm_dlkm /odm_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mo
 odm_dlkm /odm_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
 product /product erofs ro           wait,slotselect,avb,logical,first_stage_mount
 product /product  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+/dev/block/by-name/vendor_boot /vendor_boot emmc defaults slotselect,first_stage_mount
+/dev/block/by-name/dtbo        /dtbo        emmc defaults slotselect
+/dev/block/by-name/vbmeta      /vbmeta      emmc defaults slotselect
