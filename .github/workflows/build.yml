@@ -21,7 +21,7 @@ jobs:
       - name: Sync TWRP source
         run: |
           mkdir -p ~/twrp && cd ~/twrp
-          ~/bin/repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1 --depth=1
+          ~/bin/repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-14.1 --depth=1
           ~/bin/repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build vendorbootimage
         run: |
@@ -31,7 +31,7 @@ jobs:
           rm -rf device/atozee/CP20_PRO/.github device/atozee/CP20_PRO/.git
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
-          lunch twrp_CP20_PRO-eng
+          lunch twrp_CP20_PRO-ap2a-eng
           mka vendorbootimage -j$(nproc)
           ls -lh out/target/product/CP20_PRO/
       - uses: actions/upload-artifact@v4
