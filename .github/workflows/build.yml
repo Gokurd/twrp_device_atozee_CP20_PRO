@@ -23,6 +23,11 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           ~/bin/repo init -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-14.1 --depth=1
           ~/bin/repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-${{ github.run_id }}
+          restore-keys: ccache-
       - name: Build vendorbootimage
         run: |
           sudo fallocate -l 16G /mnt/swapfile2 && sudo chmod 600 /mnt/swapfile2 && sudo mkswap /mnt/swapfile2 && sudo swapon /mnt/swapfile2
@@ -33,7 +38,7 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_CP20_PRO-ap2a-eng
-          mka vendorbootimage -j2
+          export USE_CCACHE=1 CCACHE_DIR=$HOME/.ccache; ccache -M 10G; mka vendorbootimage -j$(nproc)
           ls -lh out/target/product/CP20_PRO/
       - uses: actions/upload-artifact@v4
         with:
