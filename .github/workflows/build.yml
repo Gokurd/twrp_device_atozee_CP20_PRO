@@ -25,7 +25,7 @@ jobs:
           ~/bin/repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build vendorbootimage
         run: |
-          sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          sudo fallocate -l 16G /mnt/swapfile2 && sudo chmod 600 /mnt/swapfile2 && sudo mkswap /mnt/swapfile2 && sudo swapon /mnt/swapfile2
           cd ~/twrp
           mkdir -p device/atozee
           cp -r $GITHUB_WORKSPACE/dt device/atozee/CP20_PRO
