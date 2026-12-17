@@ -1,0 +1,9 @@
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base.mk)
+$(call inherit-product, vendor/twrp/config/common.mk)
+$(call inherit-product, device/atozee/CP20_PRO/device.mk)
+PRODUCT_DEVICE := CP20_PRO
+PRODUCT_NAME := twrp_CP20_PRO
+PRODUCT_BRAND := ATOZEE
+PRODUCT_MODEL := CP20_PRO
+PRODUCT_MANUFACTURER := atozee
