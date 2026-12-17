@@ -1,0 +1,225 @@
+/lib/modules/timer-rockchip.ko:
+/lib/modules/fiq_debugger.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/nvmem_rockchip_efuse.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/rkvtunnel.ko:
+/lib/modules/pcierockchiphost.ko:
+/lib/modules/dw-mipi-dsi.ko:
+/lib/modules/cpufreq_userspace.ko:
+/lib/modules/rk_vcodec.ko: /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/pm_domains.ko /lib/modules/rockchip-cpuinfo.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_iommu.ko /lib/modules/rockchip_sip.ko
+/lib/modules/phy-rockchip-mipi-rx.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/gpio-rockchip.ko:
+/lib/modules/phy-rockchip-samsung-hdptx.ko:
+/lib/modules/nvmem-rockchip-otp.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/snd-soc-rockchip-spdif.ko:
+/lib/modules/aes-ce-ccm.ko:
+/lib/modules/ov8856.ko:
+/lib/modules/ledtrig-heartbeat.ko:
+/lib/modules/rtc-hym8563.ko:
+/lib/modules/gpio-regulator.ko:
+/lib/modules/display-connector.ko:
+/lib/modules/phy-rockchip-inno-hdmi-phy.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/clk-scmi.ko:
+/lib/modules/rockchip_dmc_common.ko:
+/lib/modules/stmmac.ko: /lib/modules/pcs_xpcs.ko
+/lib/modules/ohci-platform.ko: /lib/modules/ohci-hcd.ko
+/lib/modules/dw_hdcp2.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/phy-rockchip-inno-usb3.ko:
+/lib/modules/rk817_battery.ko:
+/lib/modules/clk-rk808.ko:
+/lib/modules/dw-hdmi-hdcp.ko: /lib/modules/rk_vendor_storage.ko
+/lib/modules/phy-rockchip-dp.ko:
+/lib/modules/rk806-spi.ko: /lib/modules/rk806-core.ko
+/lib/modules/snd-soc-simple-card-utils.ko:
+/lib/modules/rk_headset.ko:
+/lib/modules/clk-rk3588.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip_sip.ko
+/lib/modules/video_rkisp1.ko: /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/dw_mmc-rockchip.ko: /lib/modules/dw_mmc-pltfm.ko /lib/modules/dw_mmc.ko /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/phy-rockchip-typec.ko:
+/lib/modules/i2c-hid.ko:
+/lib/modules/i2c-mux.ko:
+/lib/modules/industrialio-buffer-cb.ko:
+/lib/modules/analogix_dp.ko: /lib/modules/drm_display_helper.ko
+/lib/modules/rk_cma_heap.ko:
+/lib/modules/ofb.ko:
+/lib/modules/rk860x-regulator.ko:
+/lib/modules/clk-px30.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip-cpuinfo.ko /lib/modules/rockchip_sip.ko
+/lib/modules/rockchip-cpuinfo.ko:
+/lib/modules/pwm-rockchip.ko:
+/lib/modules/usb_f_rndis.ko:
+/lib/modules/phy-rockchip-samsung-hdptx-hdmi.ko:
+/lib/modules/iep.ko:
+/lib/modules/phy-rockchip-snps-pcie3.ko:
+/lib/modules/rockchip_system_monitor.ko: /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/s5k4h5yb2.ko:
+/lib/modules/dw-hdmi-qp-hdcp.ko: /lib/modules/rk_vendor_storage.ko
+/lib/modules/hi545.ko:
+/lib/modules/snd-soc-rockchip-multicodecs.ko:
+/lib/modules/industrialio-triggered-buffer.ko: /lib/modules/kfifo_buf.ko
+/lib/modules/rga3.ko:
+/lib/modules/gc2355.ko:
+/lib/modules/sdhci-of-dwcmshc.ko: /lib/modules/mmc_hsq.ko
+/lib/modules/panel-simple.ko: /lib/modules/rk_vendor_storage.ko
+/lib/modules/gc02m2.ko:
+/lib/modules/gc5035.ko:
+/lib/modules/rk_headset_irq_hook_adc.ko:
+/lib/modules/pwrseq_simple.ko:
+/lib/modules/cryptodev.ko:
+/lib/modules/rtc-rk808.ko:
+/lib/modules/phy-rockchip-naneng-combphy.ko:
+/lib/modules/rk_ircut.ko:
+/lib/modules/kfifo_buf.ko:
+/lib/modules/reboot-mode.ko:
+/lib/modules/gc05a2.ko:
+/lib/modules/cdc-wdm.ko:
+/lib/modules/rockchip_bus.ko: /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/io-domain.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/dw9714.ko:
+/lib/modules/test_power.ko:
+/lib/modules/dw_mmc.ko:
+/lib/modules/video_rkisp.ko: /lib/modules/videobuf2-cma-sg.ko /lib/modules/page_pool.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_iommu.ko /lib/modules/rockchip_sip.ko
+/lib/modules/fusb302.ko:
+/lib/modules/i2c-rk3x.ko:
+/lib/modules/snd-soc-spdif-tx.ko:
+/lib/modules/clk-rockchip-regmap.ko:
+/lib/modules/s5k4h5yc.ko:
+/lib/modules/ov5648.ko:
+/lib/modules/gc2145.ko:
+/lib/modules/rk805-pwrkey.ko:
+/lib/modules/pinctrl-rk806.ko:
+/lib/modules/gc02m1.ko:
+/lib/modules/sha1-ce.ko:
+/lib/modules/syscon-reboot-mode.ko: /lib/modules/reboot-mode.ko
+/lib/modules/rockchip-nocp.ko:
+/lib/modules/phy-rockchip-usbdp.ko:
+/lib/modules/snd-soc-hdmi-codec.ko:
+/lib/modules/rk806-core.ko:
+/lib/modules/pm_domains.ko: /lib/modules/rockchip-cpuinfo.ko /lib/modules/rockchip_dmc_common.ko
+/lib/modules/incar_ts.ko:
+/lib/modules/phy-rockchip-emmc.ko:
+/lib/modules/rockchip-dfi.ko:
+/lib/modules/clk-rk3562.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip_sip.ko
+/lib/modules/pwm-regulator.ko:
+/lib/modules/dw9763.ko:
+/lib/modules/grf.ko:
+/lib/modules/ledtrig-default-on.ko:
+/lib/modules/videobuf2-cma-sg.ko: /lib/modules/page_pool.ko
+/lib/modules/dw-hdmi-cec.ko: /lib/modules/dw-hdmi.ko /lib/modules/drm_display_helper.ko
+/lib/modules/rockchip_pvtm.ko:
+/lib/modules/ov13855.ko:
+/lib/modules/ov50c40.ko:
+/lib/modules/phy-rockchip-usb.ko:
+/lib/modules/gc05a3.ko:
+/lib/modules/tee.ko:
+/lib/modules/page_pool.ko:
+/lib/modules/snd-soc-rockchip.ko: /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/imx415.ko:
+/lib/modules/rockchip_iommu.ko:
+/lib/modules/trancevibrator.ko:
+/lib/modules/cw2015_battery.ko:
+/lib/modules/rockchip_dmc.ko: /lib/modules/rockchipdrm.ko /lib/modules/dw-mipi-dsi.ko /lib/modules/dw-hdmi-qp.ko /lib/modules/panel-simple.ko /lib/modules/analogix_dp.ko /lib/modules/drm_dma_helper.ko /lib/modules/dw-hdmi.ko /lib/modules/drm_display_helper.ko /lib/modules/rk_vendor_storage.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip-cpuinfo.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/rockchip.ko:
+/lib/modules/clk-out.ko:
+/lib/modules/da223.ko: /lib/modules/sensor_dev.ko /lib/modules/rk_vendor_storage.ko
+/lib/modules/clk-link.ko:
+/lib/modules/rockchip-hdmirx.ko: /lib/modules/rockchip-hdmirx-class.ko /lib/modules/rk_vendor_storage.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/clk-rk3568.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip_sip.ko
+/lib/modules/snd-soc-rk817.ko:
+/lib/modules/optee.ko: /lib/modules/tee.ko
+/lib/modules/snd-soc-rockchip-sai.ko: /lib/modules/snd-soc-rockchip.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/rockchip_opp_select.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/dw-hdmi-qp-cec.ko: /lib/modules/dw-hdmi-qp.ko /lib/modules/drm_display_helper.ko
+/lib/modules/ram_vendor_storage.ko: /lib/modules/rk_vendor_storage.ko
+/lib/modules/sg.ko:
+/lib/modules/optee-rng.ko: /lib/modules/tee.ko
+/lib/modules/gc2385.ko:
+/lib/modules/s5k4h5ybcmt.ko:
+/lib/modules/rockchipdrm.ko: /lib/modules/dw-mipi-dsi.ko /lib/modules/dw-hdmi-qp.ko /lib/modules/panel-simple.ko /lib/modules/analogix_dp.ko /lib/modules/drm_dma_helper.ko /lib/modules/dw-hdmi.ko /lib/modules/drm_display_helper.ko /lib/modules/rk_vendor_storage.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip-cpuinfo.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/dw-hdmi-qp-i2s-audio.ko: /lib/modules/dw-hdmi-qp.ko /lib/modules/drm_display_helper.ko
+/lib/modules/rk806-regulator.ko: /lib/modules/rk806-core.ko
+/lib/modules/snd-soc-rockchip-pdm.ko:
+/lib/modules/dwc2.ko:
+/lib/modules/dwmac-rockchip.ko: /lib/modules/stmmac-platform.ko /lib/modules/stmmac.ko /lib/modules/pcs_xpcs.ko /lib/modules/rk_vendor_storage.ko
+/lib/modules/s5k4h5yb.ko:
+/lib/modules/snd-soc-dummy-codec.ko:
+/lib/modules/tcpc_husb320.ko: /lib/modules/phy-rockchip-inno-usb2.ko /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/snd-soc-rk-codec-digital.ko:
+/lib/modules/clk-pwm.ko:
+/lib/modules/rk817_charger.ko:
+/lib/modules/rockchip_sip.ko:
+/lib/modules/phy-rockchip-pcie.ko:
+/lib/modules/adc-keys.ko:
+/lib/modules/leds-gpio.ko:
+/lib/modules/rockchip-hdmirx-class.ko:
+/lib/modules/rk_vendor_storage.ko:
+/lib/modules/spidev.ko:
+/lib/modules/cpufreq-dt.ko: /lib/modules/rockchip-cpufreq.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/snd-soc-rockchip-hdmi.ko:
+/lib/modules/clk-rk3399.ko: /lib/modules/clk-rockchip.ko /lib/modules/rockchip_sip.ko
+/lib/modules/ohci-hcd.ko:
+/lib/modules/phy-rockchip-naneng-edp.ko:
+/lib/modules/rockchip-cpufreq.ko: /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/rknpu.ko: /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_iommu.ko /lib/modules/rockchip_sip.ko
+/lib/modules/dw-hdmi-qp.ko: /lib/modules/drm_display_helper.ko
+/lib/modules/mmc_hsq.ko:
+/lib/modules/rk818_battery.ko:
+/lib/modules/rockchip_pm_config.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/sensor_dev.ko: /lib/modules/rk_vendor_storage.ko
+/lib/modules/phy-rockchip-inno-usb2.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/ov5695.ko:
+/lib/modules/gt1x-ts.ko:
+/lib/modules/pl330.ko:
+/lib/modules/snd-soc-rockchip-i2s-tdm.ko: /lib/modules/snd-soc-rockchip.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/rk_crypto.ko: /lib/modules/cryptodev.ko
+/lib/modules/rockchip_ipa.ko: /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_sip.ko
+/lib/modules/drm_dma_helper.ko:
+/lib/modules/pcs_xpcs.ko:
+/lib/modules/fan53555.ko:
+/lib/modules/cpufreq_ondemand.ko:
+/lib/modules/snd-soc-rockchip-spdifrx.ko:
+/lib/modules/gc8034.ko:
+/lib/modules/ov8858.ko:
+/lib/modules/otp_eeprom.ko:
+/lib/modules/usblp.ko:
+/lib/modules/rk818_charger.ko: /lib/modules/rk818_battery.ko
+/lib/modules/ledtrig-backlight.ko:
+/lib/modules/mh248.ko:
+/lib/modules/cqhci.ko:
+/lib/modules/spi-rockchip.ko:
+/lib/modules/leds-rgb13h.ko:
+/lib/modules/pwm_bl.ko:
+/lib/modules/rk_fiq_debugger.ko: /lib/modules/fiq_debugger.ko /lib/modules/rockchip_sip.ko
+/lib/modules/phy-rockchip-samsung-dcphy.ko:
+/lib/modules/rockchip_saradc.ko: /lib/modules/industrialio-triggered-buffer.ko /lib/modules/kfifo_buf.ko
+/lib/modules/s5k4h5yc2.ko:
+/lib/modules/snd-soc-spdif-rx.ko:
+/lib/modules/dw-hdmi-i2s-audio.ko: /lib/modules/dw-hdmi.ko /lib/modules/drm_display_helper.ko
+/lib/modules/rk808.ko:
+/lib/modules/rockchip_headset_core.ko: /lib/modules/rk_headset_irq_hook_adc.ko /lib/modules/rk_headset.ko
+/lib/modules/snd-soc-rockchip-i2s.ko: /lib/modules/snd-soc-rockchip.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_dmc_common.ko /lib/modules/rockchip_sip.ko
+/lib/modules/phy-rockchip-csi2-dphy-hw.ko:
+/lib/modules/dw_mmc-pltfm.ko: /lib/modules/dw_mmc.ko
+/lib/modules/dw-hdmi.ko: /lib/modules/drm_display_helper.ko
+/lib/modules/i2c-gpio.ko:
+/lib/modules/sdhci-of-arasan.ko: /lib/modules/cqhci.ko
+/lib/modules/phy-rockchip-csi2-dphy.ko:
+/lib/modules/tcpci_husb311.ko:
+/lib/modules/rk_system_heap.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/rk808-regulator.ko:
+/lib/modules/pinctrl-rk805.ko:
+/lib/modules/dw_wdt.ko:
+/lib/modules/rockchip_debug.ko:
+/lib/modules/sc7a20.ko: /lib/modules/sensor_dev.ko /lib/modules/rk_vendor_storage.ko
+/lib/modules/stmmac-platform.ko: /lib/modules/stmmac.ko /lib/modules/pcs_xpcs.ko
+/lib/modules/sw_sync.ko:
+/lib/modules/hi546.ko:
+/lib/modules/clk-rockchip.ko: /lib/modules/rockchip_sip.ko
+/lib/modules/snd-soc-es8323.ko:
+/lib/modules/phy-rockchip-inno-dsidphy.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/snd-soc-simple-card.ko: /lib/modules/snd-soc-simple-card-utils.ko
+/lib/modules/snd-soc-bt-sco.ko:
+/lib/modules/video_rkcif.ko: /lib/modules/videobuf2-cma-sg.ko /lib/modules/page_pool.ko /lib/modules/rockchip_system_monitor.ko /lib/modules/rockchip_opp_select.ko /lib/modules/clk-rockchip.ko /lib/modules/rockchip_pvtm.ko /lib/modules/rockchip_iommu.ko /lib/modules/rockchip_sip.ko
+/lib/modules/pinctrl-rockchip.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/i2c-dev.ko:
+/lib/modules/drm_display_helper.ko:
+/lib/modules/rockchip_thermal.ko: /lib/modules/rockchip-cpuinfo.ko
+/lib/modules/rockchip-rng.ko:

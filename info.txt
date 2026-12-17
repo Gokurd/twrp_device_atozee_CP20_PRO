@@ -1,0 +1,796 @@
+===== vr =====
+acct
+apex
+bin
+bugreports
+cache
+config
+d
+data
+data_mirror
+debug_ramdisk
+default.prop
+dev
+etc
+first_stage_ramdisk
+fstab.rk30board
+init
+init.recovery.rk30board.rc
+lib
+linkerconfig
+metadata
+mnt
+odm
+odm_dlkm
+odm_file_contexts
+odm_property_contexts
+oem
+plat_file_contexts
+plat_property_contexts
+plat_service_contexts
+postinstall
+proc
+product
+product_file_contexts
+product_property_contexts
+product_service_contexts
+prop.default
+res
+sbin
+sdcard
+second_stage_resources
+sepolicy
+storage
+sys
+system
+system_dlkm
+system_ext
+system_ext_file_contexts
+system_ext_property_contexts
+system_ext_service_contexts
+tmp
+vendor
+vendor_dlkm
+vendor_file_contexts
+vendor_property_contexts
+vendor_service_contexts
+===== fstab =====
+# Android fstab file.
+#<src>                                          <mnt_point>         <type>    <mnt_flags and options>                       <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+system  /system  erofs ro           wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+system  /system   ext4 ro,barrier=1 wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+vendor  /vendor  erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor  /vendor   ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm     /odm     erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm     /odm      ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+
+/dev/block/by-name/cache    /cache      ext4 noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard    wait,check
+
+/dev/block/by-name/boot         /boot               emmc    defaults    slotselect,first_stage_mount
+/dev/block/by-name/misc         /misc               emmc    defaults    defaults
+/dev/block/by-name/backup       /backup             emmc    defaults    defaults
+/dev/block/by-name/baseparamer  /baseparamer        emmc    defaults    defaults
+/dev/block/mmcblk0p1            /mnt/external_sd    vfat    defaults    recoveryonly
+
+/devices/platform/*usb*   auto vfat defaults      voldmanaged=usb:auto
+
+# For sata
+/devices/platform/*.sata* auto vfat defaults voldmanaged=sata:auto
+
+# For pcie ssd
+/devices/platform/*.pcie* auto vfat defaults voldmanaged=pcie:auto
+
+# For sdmmc
+/devices/platform/ff880000.mmc/mmc_host*        auto  auto    defaults        voldmanaged=sdcard1:auto
+#  Full disk encryption has less effect on rk3326, so default to enable this.
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier  latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,formattable,reservedsize=128M,checkpoint=fs
+# for ext4
+#/dev/block/by-name/userdata    /data      ext4    discard,noatime,nosuid,nodev,noauto_da_alloc,data=ordered,user_xattr,barrier=1    latemount,wait,formattable,check,fileencryption=software,quota,reservedsize=128M,checkpoint=block
+/dev/block/by-name/init_boot /init_boot emmc defaults slotselect,first_stage_mount
+/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,sync wait,check,formattable,first_stage_mount
+/dev/block/by-name/frp /frp emmc defaults defaults
+
+system_dlkm /system_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_dlkm /system_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+product /product erofs ro           wait,slotselect,avb,logical,first_stage_mount
+product /product  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+../vr/fstab.rk30board
+# Android fstab file.
+#<src>                                          <mnt_point>         <type>    <mnt_flags and options>                       <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+system  /system  erofs ro           wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+system  /system   ext4 ro,barrier=1 wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+vendor  /vendor  erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor  /vendor   ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm     /odm     erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm     /odm      ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+
+/dev/block/by-name/cache    /cache      ext4 noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard    wait,check
+
+/dev/block/by-name/boot         /boot               emmc    defaults    slotselect,first_stage_mount
+/dev/block/by-name/misc         /misc               emmc    defaults    defaults
+/dev/block/by-name/backup       /backup             emmc    defaults    defaults
+/dev/block/by-name/baseparamer  /baseparamer        emmc    defaults    defaults
+/dev/block/mmcblk0p1            /mnt/external_sd    vfat    defaults    recoveryonly
+
+/devices/platform/*usb*   auto vfat defaults      voldmanaged=usb:auto
+
+# For sata
+/devices/platform/*.sata* auto vfat defaults voldmanaged=sata:auto
+
+# For pcie ssd
+/devices/platform/*.pcie* auto vfat defaults voldmanaged=pcie:auto
+
+# For sdmmc
+/devices/platform/ff880000.mmc/mmc_host*        auto  auto    defaults        voldmanaged=sdcard1:auto
+#  Full disk encryption has less effect on rk3326, so default to enable this.
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier  latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,formattable,reservedsize=128M,checkpoint=fs
+# for ext4
+#/dev/block/by-name/userdata    /data      ext4    discard,noatime,nosuid,nodev,noauto_da_alloc,data=ordered,user_xattr,barrier=1    latemount,wait,formattable,check,fileencryption=software,quota,reservedsize=128M,checkpoint=block
+/dev/block/by-name/init_boot /init_boot emmc defaults slotselect,first_stage_mount
+/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,sync wait,check,formattable,first_stage_mount
+/dev/block/by-name/frp /frp emmc defaults defaults
+
+system_dlkm /system_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_dlkm /system_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+product /product erofs ro           wait,slotselect,avb,logical,first_stage_mount
+product /product  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+../vr/first_stage_ramdisk/fstab.rk30board
+# Android fstab file.
+#<src>                                          <mnt_point>         <type>    <mnt_flags and options>                       <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+system  /system  erofs ro           wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+system  /system   ext4 ro,barrier=1 wait,slotselect,avb=vbmeta,logical,first_stage_mount,avb_keys=/avb
+vendor  /vendor  erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor  /vendor   ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm     /odm     erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm     /odm      ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+
+/dev/block/by-name/cache    /cache      ext4 noatime,nodiratime,nosuid,nodev,noauto_da_alloc,discard    wait,check
+
+/dev/block/by-name/boot         /boot               emmc    defaults    slotselect,first_stage_mount
+/dev/block/by-name/misc         /misc               emmc    defaults    defaults
+/dev/block/by-name/backup       /backup             emmc    defaults    defaults
+/dev/block/by-name/baseparamer  /baseparamer        emmc    defaults    defaults
+/dev/block/mmcblk0p1            /mnt/external_sd    vfat    defaults    recoveryonly
+
+/devices/platform/*usb*   auto vfat defaults      voldmanaged=usb:auto
+
+# For sata
+/devices/platform/*.sata* auto vfat defaults voldmanaged=sata:auto
+
+# For pcie ssd
+/devices/platform/*.pcie* auto vfat defaults voldmanaged=pcie:auto
+
+# For sdmmc
+/devices/platform/ff880000.mmc/mmc_host*        auto  auto    defaults        voldmanaged=sdcard1:auto
+#  Full disk encryption has less effect on rk3326, so default to enable this.
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier  latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,keydirectory=/metadata/vold/metadata_encryption,quota,formattable,reservedsize=128M,checkpoint=fs
+# for ext4
+#/dev/block/by-name/userdata    /data      ext4    discard,noatime,nosuid,nodev,noauto_da_alloc,data=ordered,user_xattr,barrier=1    latemount,wait,formattable,check,fileencryption=software,quota,reservedsize=128M,checkpoint=block
+/dev/block/by-name/init_boot /init_boot emmc defaults slotselect,first_stage_mount
+/dev/block/by-name/metadata /metadata f2fs noatime,nosuid,nodev,sync wait,check,formattable,first_stage_mount
+/dev/block/by-name/frp /frp emmc defaults defaults
+
+system_dlkm /system_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_dlkm /system_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext erofs ro           wait,slotselect,avb,logical,first_stage_mount
+system_ext /system_ext  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+vendor_dlkm /vendor_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm erofs ro           wait,slotselect,avb,logical,first_stage_mount
+odm_dlkm /odm_dlkm  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+product /product erofs ro           wait,slotselect,avb,logical,first_stage_mount
+product /product  ext4 ro,barrier=1 wait,slotselect,avb,logical,first_stage_mount
+===== props =====
+####################################
+# from generate-common-build-props
+# These properties identify this partition image.
+####################################
+ro.product.system.brand=ATOZEE
+ro.product.system.device=CP20_PRO
+ro.product.system.manufacturer=incar
+ro.product.system.model=CP20_PRO
+ro.product.system.name=CP20_PRO
+ro.system.product.cpu.abilist=arm64-v8a
+ro.system.product.cpu.abilist32=
+ro.system.product.cpu.abilist64=arm64-v8a
+ro.system.build.date=Wed Mar 19 10:40:21 CST 2025
+ro.system.build.date.utc=1742352021
+ro.system.build.fingerprint=ATOZEE/CP20_PRO/CP20_PRO:14/AP3A.240905.015.A2/20241227:user/release-keys
+ro.system.build.id=AP3A.240905.015.A2
+ro.system.build.tags=release-keys
+ro.system.build.type=user
+ro.system.build.version.incremental=20241227
+ro.system.build.version.release=14
+ro.system.build.version.release_or_codename=14
+ro.system.build.version.sdk=34
+####################################
+# from out/target/product/rk3562_u/obj/PACKAGING/system_build_prop_intermediates/buildinfo.prop
+####################################
+# begin build properties
+# autogenerated by buildinfo.sh
+ro.build.id=AP3A.240905.015.A2
+ro.build.fingerprint=ATOZEE/CP20_MAX/CP20_MAX:13/TQ1A.230105.002.A1/sunz20230725:user/release-keys
+ro.build.display.id=AP3A.240905.015.A2 release-keys
+ro.build.version.incremental=20241227
+ro.build.version.sdk=34
+ro.build.version.preview_sdk=0
+ro.build.version.preview_sdk_fingerprint=REL
+ro.build.version.codename=REL
+ro.build.version.all_codenames=REL
+ro.build.version.known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake
+ro.build.version.release=14
+ro.build.version.release_or_codename=14
+ro.build.version.release_or_preview_display=14
+ro.build.version.security_patch=2024-11-05
+ro.build.version.base_os=
+ro.build.version.min_supported_target_sdk=28
+ro.build.date=Wed Mar 19 10:40:21 CST 2025
+ro.build.date.utc=1742352021
+ro.build.type=user
+ro.build.user=yk166
+ro.build.host=yk166
+ro.build.tags=release-keys
+ro.build.flavor=CP20_PRO-user
+ro.com.google.clientidbase=android-incar
+ro.build.product=CP20_PRO
+persist.sys.ext_ram=2048
+# ro.product.cpu.abi and ro.product.cpu.abi2 are obsolete,
+# use ro.product.cpu.abilist instead.
+ro.product.cpu.abi=arm64-v8a
+ro.product.locale=en-US
+ro.wifi.channels=
+# ro.build.product is obsolete; use ro.product.device
+ro.build.product=CP20_PRO
+===== modules =====
+adc-keys.ko
+aes-ce-ccm.ko
+analogix_dp.ko
+cdc-wdm.ko
+clk-link.ko
+clk-out.ko
+clk-pwm.ko
+clk-px30.ko
+clk-rk3399.ko
+clk-rk3562.ko
+clk-rk3568.ko
+clk-rk3588.ko
+clk-rk808.ko
+clk-rockchip.ko
+clk-rockchip-regmap.ko
+clk-scmi.ko
+cpufreq-dt.ko
+cpufreq_ondemand.ko
+cpufreq_userspace.ko
+cqhci.ko
+cryptodev.ko
+cw2015_battery.ko
+da223.ko
+display-connector.ko
+drm_display_helper.ko
+drm_dma_helper.ko
+dw9714.ko
+dw9763.ko
+dwc2.ko
+dw_hdcp2.ko
+dw-hdmi-cec.ko
+dw-hdmi-hdcp.ko
+dw-hdmi-i2s-audio.ko
+dw-hdmi.ko
+dw-hdmi-qp-cec.ko
+dw-hdmi-qp-hdcp.ko
+dw-hdmi-qp-i2s-audio.ko
+dw-hdmi-qp.ko
+dwmac-rockchip.ko
+dw-mipi-dsi.ko
+dw_mmc.ko
+dw_mmc-pltfm.ko
+dw_mmc-rockchip.ko
+dw_wdt.ko
+fan53555.ko
+fiq_debugger.ko
+fusb302.ko
+gc02m1.ko
+gc02m2.ko
+gc05a2.ko
+gc05a3.ko
+gc2145.ko
+gc2355.ko
+gc2385.ko
+gc5035.ko
+gc8034.ko
+gpio-regulator.ko
+gpio-rockchip.ko
+grf.ko
+gt1x-ts.ko
+hi545.ko
+hi546.ko
+i2c-dev.ko
+i2c-gpio.ko
+i2c-hid.ko
+i2c-mux.ko
+i2c-rk3x.ko
+iep.ko
+imx415.ko
+incar_ts.ko
+industrialio-buffer-cb.ko
+industrialio-triggered-buffer.ko
+io-domain.ko
+kfifo_buf.ko
+leds-gpio.ko
+leds-rgb13h.ko
+ledtrig-backlight.ko
+ledtrig-default-on.ko
+ledtrig-heartbeat.ko
+mh248.ko
+rockchip_iommu.ko
+rockchip-cpuinfo.ko
+pinctrl-rockchip.ko
+gpio-rockchip.ko
+grf.ko
+pm_domains.ko
+clk-link.ko
+rockchip_sip.ko
+clk-rockchip-regmap.ko
+clk-pwm.ko
+clk-rk808.ko
+rockchip_dmc_common.ko
+clk-scmi.ko
+clk-rockchip.ko
+clk-out.ko
+clk-rk3562.ko
+clk-rk3568.ko
+clk-rk3588.ko
+clk-px30.ko
+clk-rk3399.ko
+rockchip_debug.ko
+fiq_debugger.ko
+rk_fiq_debugger.ko
+gpio-regulator.ko
+nvmem_rockchip_efuse.ko
+nvmem-rockchip-otp.ko
+io-domain.ko
+rk_system_heap.ko
+rk_cma_heap.ko
+rk817_battery.ko
+rk817_charger.ko
+rk818_battery.ko
+rk818_charger.ko
+rockchip_thermal.ko
+phy-rockchip-dp.ko
+phy-rockchip-emmc.ko
+phy-rockchip-inno-dsidphy.ko
+phy-rockchip-inno-hdmi-phy.ko
+phy-rockchip-mipi-rx.ko
+phy-rockchip-naneng-edp.ko
+pcierockchiphost.ko
+phy-rockchip-pcie.ko
+phy-rockchip-samsung-dcphy.ko
+phy-rockchip-samsung-hdptx.ko
+phy-rockchip-snps-pcie3.ko
+phy-rockchip-typec.ko
+phy-rockchip-usb.ko
+phy-rockchip-usbdp.ko
+pwm-rockchip.ko
+pwm_bl.ko
+iep.ko
+rkvtunnel.ko
+rockchip_system_monitor.ko
+pinctrl-rk805.ko
+pinctrl-rk806.ko
+fan53555.ko
+pwm-regulator.ko
+rk806-core.ko
+rk806-spi.ko
+rk806-regulator.ko
+rk808-regulator.ko
+rk860x-regulator.ko
+rk_vendor_storage.ko
+ram_vendor_storage.ko
+rk808.ko
+optee-rng.ko
+rockchip-rng.ko
+pl330.ko
+rockchip_pvtm.ko
+drm_display_helper.ko
+dw_hdcp2.ko
+rockchipdrm.ko
+display-connector.ko
+dw-hdmi-hdcp.ko
+dw-hdmi-qp-hdcp.ko
+dw-hdmi-i2s-audio.ko
+dw-hdmi-qp-i2s-audio.ko
+dw-hdmi-cec.ko
+dw-hdmi-qp-cec.ko
+sw_sync.ko
+spidev.ko
+spi-rockchip.ko
+stmmac.ko
+stmmac-platform.ko
+dwmac-rockchip.ko
+phy-rockchip-inno-usb2.ko
+phy-rockchip-inno-usb3.ko
+dwc2.ko
+ohci-hcd.ko
+ohci-platform.ko
+usblp.ko
+cdc-wdm.ko
+trancevibrator.ko
+fusb302.ko
+tcpci_husb311.ko
+tcpc_husb320.ko
+usb_f_rndis.ko
+adc-keys.ko
+rk805-pwrkey.ko
+rtc-hym8563.ko
+rtc-rk808.ko
+i2c-dev.ko
+i2c-rk3x.ko
+i2c-gpio.ko
+i2c-hid.ko
+i2c-mux.ko
+phy-rockchip-csi2-dphy-hw.ko
+videobuf2-cma-sg.ko
+page_pool.ko
+video_rkcif.ko
+video_rkisp1.ko
+video_rkisp.ko
+rk_ircut.ko
+dw9714.ko
+ov13855.ko
+dw9763.ko
+gc8034.ko
+imx415.ko
+ov50c40.ko
+gc02m1.ko
+gc2355.ko
+gc02m2.ko
+gc5035.ko
+ov5648.ko
+ov5695.ko
+s5k4h5yb.ko
+s5k4h5ybcmt.ko
+s5k4h5yb2.ko
+s5k4h5yc.ko
+s5k4h5yc2.ko
+hi545.ko
+hi546.ko
+gc2145.ko
+gc2385.ko
+ov8858.ko
+ov8856.ko
+gc05a2.ko
+gc05a3.ko
+phy-rockchip-csi2-dphy.ko
+rockchip-hdmirx-class.ko
+rockchip-hdmirx.ko
+syscon-reboot-mode.ko
+test_power.ko
+cw2015_battery.ko
+dw_wdt.ko
+cpufreq-dt.ko
+rockchip-cpufreq.ko
+phy-rockchip-naneng-combphy.ko
+pwrseq_simple.ko
+sdhci-of-arasan.ko
+sdhci-of-dwcmshc.ko
+mmc_hsq.ko
+dw_mmc.ko
+dw_mmc-pltfm.ko
+dw_mmc-rockchip.ko
+leds-gpio.ko
+leds-rgb13h.ko
+ledtrig-heartbeat.ko
+ledtrig-backlight.ko
+ledtrig-default-on.ko
+rk_crypto.ko
+rockchip_bus.ko
+rockchip_dmc.ko
+rockchip-dfi.ko
+rockchip-nocp.ko
+rockchip_saradc.ko
+optee.ko
+snd-soc-bt-sco.ko
+snd-soc-es8323.ko
+snd-soc-rockchip-i2s-tdm.ko
+snd-soc-rockchip-sai.ko
+snd-soc-rockchip-multicodecs.ko
+rga3.ko
+rk_headset.ko
+rockchip_pm_config.ko
+analogix_dp.ko
+cqhci.ko
+aes-ce-ccm.ko
+ofb.ko
+sha1-ce.ko
+cryptodev.ko
+kfifo_buf.ko
+industrialio-buffer-cb.ko
+industrialio-triggered-buffer.ko
+sensor_dev.ko
+tee.ko
+phy-rockchip-samsung-hdptx-hdmi.ko
+drm_dma_helper.ko
+dw-hdmi.ko
+dw-hdmi-qp.ko
+dw-mipi-dsi.ko
+rk_headset_irq_hook_adc.ko
+rockchip_headset_core.ko
+sg.ko
+snd-soc-dummy-codec.ko
+snd-soc-hdmi-codec.ko
+snd-soc-rk-codec-digital.ko
+snd-soc-rk817.ko
+snd-soc-rockchip-hdmi.ko
+snd-soc-rockchip.ko
+snd-soc-rockchip-i2s.ko
+snd-soc-rockchip-pdm.ko
+snd-soc-rockchip-spdif.ko
+snd-soc-rockchip-spdifrx.ko
+snd-soc-simple-card-utils.ko
+snd-soc-simple-card.ko
+snd-soc-spdif-rx.ko
+snd-soc-spdif-tx.ko
+reboot-mode.ko
+timer-rockchip.ko
+rockchip_opp_select.ko
+rockchip_ipa.ko
+cpufreq_ondemand.ko
+cpufreq_userspace.ko
+rockchip.ko
+pcs_xpcs.ko
+rk_vcodec.ko
+gt1x-ts.ko
+da223.ko
+sc7a20.ko
+panel-simple.ko
+incar_ts.ko
+mh248.ko
+otp_eeprom.ko
+rknpu.ko
+rockchip_iommu.ko
+rockchip-cpuinfo.ko
+pinctrl-rockchip.ko
+gpio-rockchip.ko
+grf.ko
+pm_domains.ko
+clk-link.ko
+rockchip_sip.ko
+clk-rockchip-regmap.ko
+clk-pwm.ko
+clk-rk808.ko
+rockchip_dmc_common.ko
+clk-scmi.ko
+clk-rockchip.ko
+clk-out.ko
+clk-rk3562.ko
+clk-rk3568.ko
+clk-rk3588.ko
+clk-px30.ko
+clk-rk3399.ko
+rockchip_debug.ko
+fiq_debugger.ko
+rk_fiq_debugger.ko
+gpio-regulator.ko
+nvmem_rockchip_efuse.ko
+nvmem-rockchip-otp.ko
+io-domain.ko
+rk_system_heap.ko
+rk_cma_heap.ko
+rk817_battery.ko
+rk817_charger.ko
+rk818_battery.ko
+rk818_charger.ko
+rockchip_thermal.ko
+phy-rockchip-dp.ko
+phy-rockchip-emmc.ko
+phy-rockchip-inno-dsidphy.ko
+phy-rockchip-inno-hdmi-phy.ko
+phy-rockchip-mipi-rx.ko
+phy-rockchip-naneng-edp.ko
+pcierockchiphost.ko
+phy-rockchip-pcie.ko
+phy-rockchip-samsung-dcphy.ko
+phy-rockchip-samsung-hdptx.ko
+phy-rockchip-snps-pcie3.ko
+phy-rockchip-typec.ko
+phy-rockchip-usb.ko
+phy-rockchip-usbdp.ko
+pwm-rockchip.ko
+pwm_bl.ko
+iep.ko
+rkvtunnel.ko
+rockchip_system_monitor.ko
+pinctrl-rk805.ko
+pinctrl-rk806.ko
+fan53555.ko
+pwm-regulator.ko
+rk806-core.ko
+rk806-spi.ko
+rk806-regulator.ko
+rk808-regulator.ko
+rk860x-regulator.ko
+rk_vendor_storage.ko
+ram_vendor_storage.ko
+rk808.ko
+optee-rng.ko
+rockchip-rng.ko
+pl330.ko
+rockchip_pvtm.ko
+drm_display_helper.ko
+dw_hdcp2.ko
+rockchipdrm.ko
+display-connector.ko
+dw-hdmi-hdcp.ko
+dw-hdmi-qp-hdcp.ko
+dw-hdmi-i2s-audio.ko
+dw-hdmi-qp-i2s-audio.ko
+dw-hdmi-cec.ko
+dw-hdmi-qp-cec.ko
+sw_sync.ko
+spidev.ko
+spi-rockchip.ko
+stmmac.ko
+stmmac-platform.ko
+dwmac-rockchip.ko
+phy-rockchip-inno-usb2.ko
+phy-rockchip-inno-usb3.ko
+dwc2.ko
+ohci-hcd.ko
+ohci-platform.ko
+usblp.ko
+cdc-wdm.ko
+trancevibrator.ko
+fusb302.ko
+tcpci_husb311.ko
+tcpc_husb320.ko
+usb_f_rndis.ko
+adc-keys.ko
+rk805-pwrkey.ko
+rtc-hym8563.ko
+rtc-rk808.ko
+i2c-dev.ko
+i2c-rk3x.ko
+i2c-gpio.ko
+i2c-hid.ko
+i2c-mux.ko
+phy-rockchip-csi2-dphy-hw.ko
+videobuf2-cma-sg.ko
+page_pool.ko
+video_rkcif.ko
+video_rkisp1.ko
+video_rkisp.ko
+rk_ircut.ko
+dw9714.ko
+ov13855.ko
+dw9763.ko
+gc8034.ko
+imx415.ko
+ov50c40.ko
+gc02m1.ko
+gc2355.ko
+gc02m2.ko
+gc5035.ko
+ov5648.ko
+ov5695.ko
+s5k4h5yb.ko
+s5k4h5ybcmt.ko
+s5k4h5yb2.ko
+s5k4h5yc.ko
+s5k4h5yc2.ko
+hi545.ko
+hi546.ko
+gc2145.ko
+gc2385.ko
+ov8858.ko
+ov8856.ko
+gc05a2.ko
+gc05a3.ko
+phy-rockchip-csi2-dphy.ko
+rockchip-hdmirx-class.ko
+rockchip-hdmirx.ko
+syscon-reboot-mode.ko
+test_power.ko
+cw2015_battery.ko
+dw_wdt.ko
+cpufreq-dt.ko
+rockchip-cpufreq.ko
+phy-rockchip-naneng-combphy.ko
+pwrseq_simple.ko
+sdhci-of-arasan.ko
+sdhci-of-dwcmshc.ko
+mmc_hsq.ko
+dw_mmc.ko
+dw_mmc-pltfm.ko
+dw_mmc-rockchip.ko
+leds-gpio.ko
+leds-rgb13h.ko
+ledtrig-heartbeat.ko
+ledtrig-backlight.ko
+ledtrig-default-on.ko
+rk_crypto.ko
+rockchip_bus.ko
+rockchip_dmc.ko
+rockchip-dfi.ko
+rockchip-nocp.ko
+rockchip_saradc.ko
+optee.ko
+snd-soc-bt-sco.ko
+snd-soc-es8323.ko
+snd-soc-rockchip-i2s-tdm.ko
+snd-soc-rockchip-sai.ko
+snd-soc-rockchip-multicodecs.ko
+rga3.ko
+rk_headset.ko
+rockchip_pm_config.ko
+analogix_dp.ko
+cqhci.ko
+aes-ce-ccm.ko
+ofb.ko
+sha1-ce.ko
+cryptodev.ko
+kfifo_buf.ko
+industrialio-buffer-cb.ko
+industrialio-triggered-buffer.ko
+sensor_dev.ko
+tee.ko
+phy-rockchip-samsung-hdptx-hdmi.ko
+drm_dma_helper.ko
+dw-hdmi.ko
+dw-hdmi-qp.ko
+dw-mipi-dsi.ko
+rk_headset_irq_hook_adc.ko
+rockchip_headset_core.ko
+sg.ko
+snd-soc-dummy-codec.ko
+snd-soc-hdmi-codec.ko
+snd-soc-rk-codec-digital.ko
+snd-soc-rk817.ko
+snd-soc-rockchip-hdmi.ko
+snd-soc-rockchip.ko
+snd-soc-rockchip-i2s.ko
+snd-soc-rockchip-pdm.ko
+snd-soc-rockchip-spdif.ko
+snd-soc-rockchip-spdifrx.ko
+snd-soc-simple-card-utils.ko
+snd-soc-simple-card.ko
+snd-soc-spdif-rx.ko
+snd-soc-spdif-tx.ko
+reboot-mode.ko
+timer-rockchip.ko
+rockchip_opp_select.ko
+rockchip_ipa.ko
+cpufreq_ondemand.ko
+cpufreq_userspace.ko
+rockchip.ko
+pcs_xpcs.ko
+rk_vcodec.ko
+gt1x-ts.ko
+da223.ko
+sc7a20.ko
+panel-simple.ko
+incar_ts.ko
+mh248.ko
+otp_eeprom.ko
+rknpu.ko
+===== init rc =====
+../vr/init.recovery.rk30board.rc
+../vr/init.recovery.rk30board.rc
+===== ueventd =====
