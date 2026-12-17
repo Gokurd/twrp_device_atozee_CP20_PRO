@@ -25,6 +25,7 @@ jobs:
           ~/bin/repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
       - name: Build vendorbootimage
         run: |
+          sudo fallocate -l 12G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
           cd ~/twrp
           mkdir -p device/atozee
           cp -r $GITHUB_WORKSPACE/dt device/atozee/CP20_PRO
@@ -32,7 +33,7 @@ jobs:
           export ALLOW_MISSING_DEPENDENCIES=true
           source build/envsetup.sh
           lunch twrp_CP20_PRO-ap2a-eng
-          mka vendorbootimage -j$(nproc)
+          mka vendorbootimage -j2
           ls -lh out/target/product/CP20_PRO/
       - uses: actions/upload-artifact@v4
         with:
