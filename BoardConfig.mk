@@ -53,3 +53,5 @@ BOARD_BOOTCONFIG := androidboot.console=ttyFIQ0 androidboot.hardware=rk30board a
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 
 # Load prebuilt kernel modules from /vendor/lib/modules at startup
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+TARGET_COPY_OUT_VENDOR := vendor
