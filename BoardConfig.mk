@@ -51,3 +51,6 @@ TW_HAS_EDL_MODE := false
 TW_DEVICE_VERSION := CP20_PRO
 BOARD_BOOTCONFIG := androidboot.console=ttyFIQ0 androidboot.hardware=rk30board androidboot.boot_devices=ff870000.mmc
 BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+
+# Load prebuilt kernel modules from /vendor/lib/modules at startup
+TW_LOAD_VENDOR_MODULES := true
